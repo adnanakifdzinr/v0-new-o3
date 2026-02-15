@@ -14,6 +14,7 @@ export function HeroCTASection() {
           color: black;
           padding: 12px 3px;
           z-index: 1;
+          width: fit-content;
         }
 
         .cta-buttoon::before {
@@ -93,7 +94,7 @@ export function HeroCTASection() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-12">
           {/* Left Section - Call Now CTA */}
           <div className="flex flex-col gap-4 sm:gap-6 md:gap-4">
-            <a href="tel:+1234567890" className="cta-buttoon relative inline-block text-[14px] sm:text-[16px] md:text-[18px] font-medium py-3 w-fit">
+            <a href="tel:+1234567890" className="cta-buttoon relative inline-block text-[12px] sm:text-[14px] md:text-[16px] font-medium py-3 w-fit">
               <span className="cta-text-wrapper">
                 Call now
                 <svg className="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -102,7 +103,7 @@ export function HeroCTASection() {
               </span>
             </a>
             
-            <a href="mailto:lozinrcontact@gmail.com" className="cta-buttoon relative inline-block text-[14px] sm:text-[16px] md:text-[18px] font-medium py-3 w-fit">
+            <a href="mailto:lozinrcontact@gmail.com" className="cta-buttoon relative inline-block text-[12px] sm:text-[14px] md:text-[16px] font-medium py-3 w-fit">
               <span className="cta-text-wrapper">
                 lozinrcontact@gmail.com
                 <svg className="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

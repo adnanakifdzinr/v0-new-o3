@@ -150,13 +150,13 @@ export function Footer() {
               >
                 <motion.div
                   className="flex items-center gap-8 bg-white text-black px-1.5 py-1.5 font-medium lg:text-[16px] rounded-full hover:bg-gray-100 transition-colors overflow-hidden"
-                  initial={{ width: '48px' }}
-                  animate={{ width: ctasInView ? '142px' : '58px' }}
+                  initial={{ width: 'auto' }}
+                  animate={{ width: 'auto' }}
                   transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94], delay: 0 }}
                 >
                   <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: ctasInView ? 1 : 0 }}
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.6, delay: 0.3, ease: [0.33, 1, 0.68, 1] }}
                   >
                     Call Now
@@ -197,13 +197,13 @@ export function Footer() {
               >
                 <motion.div
                   className="flex items-center gap-4 bg-white text-black px-1.5 py-1.5 font-medium lg:text-[16px] rounded-full hover:bg-gray-100 transition-colors overflow-hidden"
-                  initial={{ width: '48px' }}
-                  animate={{ width: ctasInView ? '248px' : '48px' }}
+                  initial={{ width: 'auto' }}
+                  animate={{ width: 'auto' }}
                   transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.1 }}
                 >
                   <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: ctasInView ? 1 : 0 }}
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: 1 }}
                     transition={{ duration: 0.6, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}
                   >
                     lozinrcontact@gmail.com

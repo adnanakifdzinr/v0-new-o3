@@ -19,6 +19,7 @@ export function SiteHeader() {
   const [isAboutOpen, setIsAboutOpen] = useState(false)
   const [isContactOpen, setIsContactOpen] = useState(false)
   const [isCtaHovering, setIsCtaHovering] = useState(false)
+  const [hoveredSocial, setHoveredSocial] = useState<string | null>(null)
   const isScrollDirectionUp = useScrollDirection()
   const pathname = usePathname()
   const { isWebOpenAnimating } = useWebOpenAnimation()
@@ -293,33 +294,99 @@ export function SiteHeader() {
                 href="https://www.instagram.com/adnanahmedakif/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight transition-opacity"
+                onMouseEnter={() => setHoveredSocial('instagram')}
+                onMouseLeave={() => setHoveredSocial(null)}
               >
                 Instagram
-                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'instagram' ? 30 : 0,
+                      opacity: hoveredSocial === 'instagram' ? 0 : 1
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
+
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'instagram' ? 0 : -30,
+                      opacity: hoveredSocial === 'instagram' ? 1 : 0
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
                 </div>
               </a>
               <a
                 href="https://www.facebook.com/adnanahakif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight transition-opacity"
+                onMouseEnter={() => setHoveredSocial('facebook')}
+                onMouseLeave={() => setHoveredSocial(null)}
               >
                 Facebook
-                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'facebook' ? 30 : 0,
+                      opacity: hoveredSocial === 'facebook' ? 0 : 1
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
+
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'facebook' ? 0 : -30,
+                      opacity: hoveredSocial === 'facebook' ? 1 : 0
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
                 </div>
               </a>
               <a
                 href="https://www.youtube.com/@adnanahmedakif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight transition-opacity"
+                onMouseEnter={() => setHoveredSocial('youtube')}
+                onMouseLeave={() => setHoveredSocial(null)}
               >
                 YouTube
-                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'youtube' ? 30 : 0,
+                      opacity: hoveredSocial === 'youtube' ? 0 : 1
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
+
+                  <motion.div
+                    animate={{
+                      x: hoveredSocial === 'youtube' ? 0 : -30,
+                      opacity: hoveredSocial === 'youtube' ? 1 : 0
+                    }}
+                    transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="absolute"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black -rotate-45" strokeWidth={2.5} />
+                  </motion.div>
                 </div>
               </a>
             </div>

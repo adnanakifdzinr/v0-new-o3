@@ -109,17 +109,17 @@ export function SiteHeader() {
                   element.scrollIntoView({ behavior: "smooth" })
                 }
               }}
-              initial={{ width: '48px' }}
-              animate={{ width: isCtaHovering ? '200px' : '170px' }}
+              initial={{ width: 'auto' }}
+              animate={{ width: 'auto' }}
               onHoverStart={() => setIsCtaHovering(true)}
               onHoverEnd={() => setIsCtaHovering(false)}
-              className="h-12 md:h-14 bg-white border-2 border-white rounded-full flex items-center justify-between px-1.5 gap-2 overflow-hidden cursor-pointer focus:outline-none relative"
+              className="h-10 md:h-12 bg-white border-2 border-white rounded-full flex items-center justify-between px-1.5 gap-2 overflow-hidden cursor-pointer focus:outline-none relative"
             >
               <motion.span
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 1 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-black font-medium text-[14px] md:text-[16px] whitespace-nowrap"
+                className="text-black font-medium text-[12px] md:text-[14px] whitespace-nowrap"
               >
                 Schedule a Call
               </motion.span>

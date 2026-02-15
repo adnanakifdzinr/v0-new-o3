@@ -8,10 +8,12 @@ import { PricingPopup } from '@/components/pricing-popup'
 import { ContactPopup } from '@/components/contact-popup'
 import { HeadingAnimation, ContentBlockAnimation } from '@/components/section-animations'
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 
 export function BrandClaritySection() {
   const [isPricingOpen, setIsPricingOpen] = useState(false)
   const [isContactOpen, setIsContactOpen] = useState(false)
+  const [hoveredCta, setHoveredCta] = useState<string | null>(null)
   const mobileImageRef = useRef<HTMLDivElement>(null)
   const [isMobileImageInView, setIsMobileImageInView] = useState(false)
 
@@ -88,9 +90,33 @@ export function BrandClaritySection() {
               >
                 <button
                   onClick={() => setIsPricingOpen(true)}
-                  className="px-8 py-3 rounded-full lg:text-[16px] text-white font-medium border-2 border-white inline-flex items-center justify-center hover:bg-white/10 transition-colors duration-200 cursor-pointer"
+                  onMouseEnter={() => setHoveredCta('pricing')}
+                  onMouseLeave={() => setHoveredCta(null)}
+                  className="px-6 py-3 rounded-full lg:text-[16px] text-white font-medium border-2 border-white inline-flex items-center justify-between gap-3 hover:bg-white/10 transition-colors duration-200 cursor-pointer relative overflow-hidden"
                 >
                   Our Prices
+                  <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                    <motion.div
+                      animate={{
+                        x: hoveredCta === 'pricing' ? 30 : 0,
+                        opacity: hoveredCta === 'pricing' ? 0 : 1
+                      }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      className="absolute"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 text-black" strokeWidth={2.5} />
+                    </motion.div>
+                    <motion.div
+                      animate={{
+                        x: hoveredCta === 'pricing' ? 0 : -30,
+                        opacity: hoveredCta === 'pricing' ? 1 : 0
+                      }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      className="absolute"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 text-black" strokeWidth={2.5} />
+                    </motion.div>
+                  </div>
                 </button>
                 <button
                   onClick={() => {
@@ -99,9 +125,33 @@ export function BrandClaritySection() {
                       element.scrollIntoView({ behavior: "smooth" })
                     }
                   }}
-                  className="px-8 py-3 rounded-full lg:text-[16px] font-medium text-white border-2 border-white cursor-pointer hover:bg-white/10 transition-colors duration-200"
+                  onMouseEnter={() => setHoveredCta('schedule')}
+                  onMouseLeave={() => setHoveredCta(null)}
+                  className="px-6 py-3 rounded-full lg:text-[16px] font-medium text-white border-2 border-white cursor-pointer hover:bg-white/10 transition-colors duration-200 inline-flex items-center justify-between gap-3 relative overflow-hidden"
                 >
                   Schedule a Call
+                  <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                    <motion.div
+                      animate={{
+                        x: hoveredCta === 'schedule' ? 30 : 0,
+                        opacity: hoveredCta === 'schedule' ? 0 : 1
+                      }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      className="absolute"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 text-black" strokeWidth={2.5} />
+                    </motion.div>
+                    <motion.div
+                      animate={{
+                        x: hoveredCta === 'schedule' ? 0 : -30,
+                        opacity: hoveredCta === 'schedule' ? 1 : 0
+                      }}
+                      transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      className="absolute"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 text-black" strokeWidth={2.5} />
+                    </motion.div>
+                  </div>
                 </button>
               </motion.div>
             </div>

@@ -204,7 +204,7 @@ export function SiteHeader() {
           <nav className="flex-1 flex items-center justify-center">
             <ul className="flex flex-col gap-2humbnailhang items-center text-center">
               {navLinks.map((link, index) => (
-                <li key={link.label} className="overflow-hidden flex items-center gap-3 md:gap-4">
+                <li key={link.label} className="overflow-hidden">
                   {link.action === "about" ? (
                     <button
                       onClick={() => {
@@ -274,18 +274,6 @@ export function SiteHeader() {
                       {link.label}
                     </Link>
                   )}
-                  <div
-                    className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0"
-                    style={{
-                      transform: isMenuOpen ? "translateY(0)" : "translateY(120%)",
-                      opacity: isMenuOpen ? 1 : 0,
-                      transitionDuration: "1500ms",
-                      transitionDelay: isMenuOpen ? `${400 + index * 80}ms` : `${(navLinks.length - index) * 40}ms`,
-                      transitionProperty: "transform, opacity",
-                    }}
-                  >
-                    <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-black" strokeWidth={2.5} />
-                  </div>
                 </li>
               ))}
             </ul>
@@ -294,7 +282,7 @@ export function SiteHeader() {
           {/* Bottom Section - Social links */}
           <div className="flex items-center justify-center w-full">
             <div
-              className="flex flex-row items-center gap-6 md:gap-5"
+              className="flex flex-row items-center gap-4 md:gap-6"
               style={{
                 transform: isMenuOpen ? "translateY(0)" : "translateY(100%)",
                 opacity: isMenuOpen ? 1 : 0,
@@ -305,25 +293,34 @@ export function SiteHeader() {
                 href="https://www.instagram.com/adnanahmedakif/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white text-[16px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
               >
                 Instagram
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                </div>
               </a>
               <a
                 href="https://www.facebook.com/adnanahakif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white text-[16px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
               >
                 Facebook
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                </div>
               </a>
               <a
                 href="https://www.youtube.com/@adnanahmedakif"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white text-[16px] font-medium tracking-tight hover:opacity-70 transition-opacity"
+                className="flex items-center gap-2 md:gap-3 text-white text-[12px] md:text-[14px] font-medium tracking-tight hover:opacity-70 transition-opacity"
               >
                 YouTube
+                <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-black" strokeWidth={2.5} />
+                </div>
               </a>
             </div>
           </div>

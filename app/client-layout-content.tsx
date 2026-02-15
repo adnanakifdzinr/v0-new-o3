@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { Footer } from "@/components/footer"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@/components/header"
 import { AnimationProvider } from "@/context/animation-context"
 import { usePathname } from "next/navigation"
 

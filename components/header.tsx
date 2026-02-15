@@ -92,7 +92,7 @@ export function SiteHeader() {
         animate={{ y: isWebOpenAnimating ? 0 : '-100%' }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <div 
+        <div
           className="flex items-center justify-between px-3 md:px-5 lg:px-8 py-3 md:py-4 w-full"
         >
           {/* Logo Text - LOZINR */}
@@ -113,7 +113,7 @@ export function SiteHeader() {
               animate={{ width: 'auto' }}
               onHoverStart={() => setIsCtaHovering(true)}
               onHoverEnd={() => setIsCtaHovering(false)}
-              className="h-10 md:h-12 bg-white border-2 border-white rounded-full flex items-center justify-between px-1.5 gap-2 overflow-hidden cursor-pointer focus:outline-none relative"
+              className="h-10 md:h-11 bg-white border-2 border-white rounded-full flex items-center justify-between px-0.5 gap-2 overflow-hidden cursor-pointer focus:outline-none relative"
             >
               <motion.span
                 initial={{ opacity: 1 }}
@@ -204,7 +204,7 @@ export function SiteHeader() {
           <nav className="flex-1 flex items-center justify-center">
             <ul className="flex flex-col gap-2humbnailhang items-center text-center">
               {navLinks.map((link, index) => (
-                <li key={link.label} className="overflow-hidden">
+                <li key={link.label} className="overflow-hidden flex items-center gap-3 md:gap-4">
                   {link.action === "about" ? (
                     <button
                       onClick={() => {
@@ -274,6 +274,18 @@ export function SiteHeader() {
                       {link.label}
                     </Link>
                   )}
+                  <div
+                    className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0"
+                    style={{
+                      transform: isMenuOpen ? "translateY(0)" : "translateY(120%)",
+                      opacity: isMenuOpen ? 1 : 0,
+                      transitionDuration: "1500ms",
+                      transitionDelay: isMenuOpen ? `${400 + index * 80}ms` : `${(navLinks.length - index) * 40}ms`,
+                      transitionProperty: "transform, opacity",
+                    }}
+                  >
+                    <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-black" strokeWidth={2.5} />
+                  </div>
                 </li>
               ))}
             </ul>
